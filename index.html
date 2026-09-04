@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossou Kajarnak LOKOSSOU — AI Builder & Machine Learning Developer</title>
+<meta name="description" content="Dossou Kajarnak LOKOSSOU — AI Builder, Machine Learning & Full-Stack Developer from Benin. Founder of Kajarnak Tech. NOAI Bénin 2026 laureate, IOAI 2026 participant. I build AI-powered solutions for real-world problems in Africa.">
+<meta name="keywords" content="Kajarnak, LOKOSSOU, AI Builder, Machine Learning, Benin, NOAI, IOAI, Python, Developer, Kajarnak Tech">
+<meta name="author" content="LOKOSSOU Dossou Kajarnak">
+<meta property="og:title" content="Dossou Kajarnak LOKOSSOU — AI Builder">
+<meta property="og:description" content="I build AI-powered solutions for real-world problems in Africa. NOAI Bénin 2026 laureate · IOAI 2026 participant.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kajarnaklokossou2008.github.io/kajarnak-portfolio/">
+<meta property="og:image" content="https://kajarnaklokossou2008.github.io/kajarnak-portfolio/images/photo.jpg">
+<link rel="icon" type="image/jpeg" href="images/photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "LOKOSSOU Dossou Kajarnak",
+  "alternateName": "Kajarnak",
+  "jobTitle": "AI Builder & Machine Learning Developer",
+  "url": "https://kajarnaklokossou2008.github.io/kajarnak-portfolio/",
+  "image": "https://kajarnaklokossou2008.github.io/kajarnak-portfolio/images/photo.jpg",
+  "email": "mailto:KajarnakTechIA@outlook.com",
+  "sameAs": [
+    "https://github.com/KajarnakLOKOSSOU2008",
+    "https://www.linkedin.com/in/kajarnak-lokossou"
+  ],
+  "address": { "@type": "PostalAddress", "addressLocality": "Cotonou", "addressCountry": "BJ" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "University of the People" },
+    { "@type": "CollegeOrUniversity", "name": "Université d'Abomey-Calavi" }
+  ],
+  "award": [
+    "Laureate — National AI Olympiad (NOAI) Benin 2026",
+    "Participant — International Olympiad in Artificial Intelligence (IOAI) 2026",
+    "Honors — International Computer Science Competition (ICSC) 2026"
+  ],
+  "knowsLanguage": ["fr", "en"]
+}
+</script>
+<style>
+:root{
+  --bg:#0a0a0b;
+  --surface:#101013;
+  --border:#232329;
+  --border-soft:#1a1a1f;
+  --text:#ededed;
+  --muted:#a1a1aa;
+  --dim:#6b6b74;
+  --accent:#38bdf8;
+  --accent-soft:rgba(56,189,248,.10);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --maxw:800px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:rgba(56,189,248,.25)}
+a{color:var(--accent);text-decoration:none;transition:color .2s}
+a:hover{color:#7dd3fc}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ---------- NAV ---------- */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(10,10,11,.82);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border-soft);
+}
+.nav-inner{
+  max-width:var(--maxw);margin:0 auto;padding:16px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.nav-logo{font-family:var(--mono);font-size:14px;color:var(--text);letter-spacing:.5px}
+.nav-logo em{color:var(--accent);font-style:normal}
+.nav-links{display:flex;align-items:center;gap:22px}
+.nav-links a{font-size:13.5px;color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+.nav-links a.mono{font-family:var(--mono);font-size:12.5px}
+.lang-btn{
+  font-family:var(--mono);font-size:11.5px;cursor:pointer;
+  color:var(--accent);background:var(--accent-soft);
+  border:1px solid rgba(56,189,248,.25);border-radius:5px;
+  padding:4px 10px;letter-spacing:1px;transition:all .2s;
+}
+.lang-btn:hover{background:rgba(56,189,248,.18)}
+.cv-btn{
+  font-family:var(--mono);font-size:12px;
+  color:var(--text);border:1px solid var(--border);border-radius:6px;
+  padding:5px 12px;transition:all .2s;
+}
+.cv-btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav-toggle{display:none;background:none;border:none;color:var(--text);cursor:pointer;padding:6px}
+.mobile-menu{display:none;border-bottom:1px solid var(--border-soft);background:var(--bg)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:12px 24px;font-size:14px;color:var(--muted);border-top:1px solid var(--border-soft)}
+.mobile-menu a:hover{color:var(--text);background:var(--surface)}
+
+/* ---------- HERO ---------- */
+.hero{padding:88px 0 72px}
+.hero-top{display:flex;align-items:center;gap:20px;margin-bottom:36px}
+.hero-photo{
+  width:88px;height:88px;border-radius:50%;
+  border:1px solid var(--border);padding:3px;flex-shrink:0;
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.status{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+  border:1px solid var(--border);border-radius:999px;padding:5px 14px;margin-bottom:14px;
+}
+.status .dot{width:7px;height:7px;border-radius:50%;background:#34d399;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{
+  font-size:clamp(28px,5vw,42px);font-weight:700;line-height:1.18;
+  letter-spacing:-.02em;margin-bottom:18px;
+}
+.hero h1 .accent{color:var(--accent)}
+.hero .role{
+  font-family:var(--mono);font-size:13px;color:var(--muted);
+  margin-bottom:22px;letter-spacing:.3px;
+}
+.hero .role b{color:var(--text);font-weight:500}
+.hero p.lead{font-size:17px;color:var(--muted);max-width:620px;margin-bottom:34px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:500;border-radius:8px;padding:10px 20px;
+  transition:all .2s;cursor:pointer;
+}
+.btn-primary{background:var(--text);color:var(--bg)}
+.btn-primary:hover{background:#fff;color:var(--bg)}
+.btn-ghost{border:1px solid var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-meta svg{flex-shrink:0}
+
+/* ---------- SECTIONS ---------- */
+section{padding:64px 0;border-top:1px solid var(--border-soft)}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:34px}
+.sec-num{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.sec-title{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.sec-line{flex:1;height:1px;background:var(--border-soft);align-self:center}
+h3.sub{font-size:15px;font-weight:600;margin-bottom:14px;color:var(--text)}
+p.body{color:var(--muted);font-size:15.5px;margin-bottom:16px}
+p.body b, p.body strong{color:var(--text);font-weight:600}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:30px}
+.stat{background:var(--surface);padding:18px 16px;text-align:center}
+.stat .n{font-family:var(--mono);font-size:22px;color:var(--accent);font-weight:500}
+.stat .l{font-size:12px;color:var(--dim);margin-top:4px}
+
+/* ---------- CASE STUDIES ---------- */
+.case{
+  border:1px solid var(--border);border-radius:12px;
+  padding:26px 26px 22px;margin-bottom:22px;
+  background:var(--surface);transition:border-color .25s;
+}
+.case:hover{border-color:rgba(56,189,248,.4)}
+.case-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.case-title{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.case-year{font-family:var(--mono);font-size:12px;color:var(--dim);white-space:nowrap}
+.case-tagline{font-family:var(--mono);font-size:12.5px;color:var(--accent);margin-bottom:16px}
+.case-grid{display:grid;grid-template-columns:96px 1fr;gap:6px 14px;font-size:14.5px}
+.case-grid dt{font-family:var(--mono);font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;padding-top:3px}
+.case-grid dd{color:var(--muted)}
+.case-grid dd b{color:var(--text);font-weight:600}
+.stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+  border:1px solid var(--border);border-radius:5px;padding:3px 9px;
+}
+.case-links{margin-top:16px;padding-top:14px;border-top:1px solid var(--border-soft);display:flex;gap:18px}
+.case-links a{font-family:var(--mono);font-size:12.5px;display:inline-flex;align-items:center;gap:6px}
+.more-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.more-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border:1px solid var(--border-soft);border-radius:8px;padding:11px 15px;
+  font-size:13.5px;color:var(--muted);transition:all .2s;background:transparent;
+}
+.more-item:hover{border-color:var(--border);color:var(--text);background:var(--surface)}
+.more-item .arrow{font-family:var(--mono);color:var(--dim);font-size:12px}
+.more-item:hover .arrow{color:var(--accent)}
+.more-note{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:14px;text-align:center}
+
+/* ---------- SKILLS ---------- */
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.skill-block{border:1px solid var(--border);border-radius:12px;padding:22px;background:var(--surface)}
+.skill-block h3{font-size:14px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.skill-block h3 .sq{width:8px;height:8px;background:var(--accent);border-radius:2px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag-lg{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:5px 11px;transition:all .2s}
+.tag-lg:hover{color:var(--text);border-color:var(--accent)}
+.learning{margin-top:22px;font-size:14px;color:var(--muted);border-left:2px solid var(--accent);padding:4px 0 4px 16px}
+.learning b{color:var(--text)}
+
+/* ---------- LEADERSHIP ---------- */
+.lead-item{margin-bottom:30px}
+.lead-item h3{font-size:16px;font-weight:600;margin-bottom:8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lead-item h3 .yr{font-family:var(--mono);font-size:11.5px;color:var(--dim);font-weight:400}
+.lead-item p{color:var(--muted);font-size:15px}
+.communities{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.comm{border:1px solid var(--border-soft);border-radius:8px;padding:12px 15px;font-size:13.5px;color:var(--muted);background:transparent}
+.comm b{color:var(--text);font-weight:500;display:block;font-size:14px}
+.photo-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.photo-card{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+.photo-card img{width:100%;height:190px;object-fit:cover}
+.photo-card.wide{grid-column:1/-1}
+.photo-card.wide img{height:230px}
+.photo-cap{font-family:var(--mono);font-size:11px;color:var(--dim);padding:10px 14px;line-height:1.5}
+
+/* ---------- ACHIEVEMENTS ---------- */
+.ach{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface);margin-bottom:22px}
+.ach-img{height:240px;overflow:hidden}
+.ach-img img{width:100%;height:100%;object-fit:cover}
+.ach-body{padding:22px 26px}
+.ach-body .yr{font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:6px}
+.ach-body h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.ach-body p{color:var(--muted);font-size:14.5px}
+.ach-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.ach-duo .photo-card img{height:160px}
+.ach-single{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.ach-single .ach-img{height:200px;border-radius:10px;border:1px solid var(--border)}
+.ach-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.ach-row{display:flex;gap:16px;align-items:flex-start;padding:18px 22px;border-bottom:1px solid var(--border-soft);background:var(--surface)}
+.ach-row:last-child{border-bottom:none}
+.ach-row .icon{font-family:var(--mono);font-size:12px;color:var(--accent);border:1px solid rgba(56,189,248,.3);background:var(--accent-soft);border-radius:6px;padding:4px 10px;white-space:nowrap;margin-top:2px}
+.ach-row h4{font-size:15px;font-weight:600;margin-bottom:3px}
+.ach-row p{font-size:13.5px;color:var(--muted)}
+
+/* ---------- EDUCATION & CERTS ---------- */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.timeline{border-left:1px solid var(--border);padding-left:22px;display:flex;flex-direction:column;gap:20px}
+.tl-item{position:relative}
+.tl-item::before{content:'';position:absolute;left:-26.5px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.tl-item .yr{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.tl-item h4{font-size:14.5px;font-weight:600;margin:2px 0 3px}
+.tl-item p{font-size:13px;color:var(--muted)}
+.cert-list{display:flex;flex-direction:column}
+.cert-row{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--border-soft);font-size:13.5px}
+.cert-row:last-child{border-bottom:none}
+.cert-row .name{color:var(--text)}
+.cert-row .issuer{color:var(--dim);font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+.langs{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.lang-chip{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:5px 13px}
+
+/* ---------- CONTACT ---------- */
+.contact-big{font-size:clamp(24px,4vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.25;margin-bottom:16px}
+.contact-big .accent{color:var(--accent)}
+.contact-note{color:var(--muted);font-size:15.5px;max-width:560px;margin-bottom:30px}
+.contact-links{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:560px}
+.contact-card{
+  display:flex;align-items:center;gap:13px;
+  border:1px solid var(--border);border-radius:10px;padding:15px 18px;
+  color:var(--text);transition:all .2s;background:var(--surface);
+}
+.contact-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.contact-card .cc-label{font-family:var(--mono);font-size:10.5px;color:var(--dim);display:block;text-transform:uppercase;letter-spacing:1px}
+.contact-card .cc-value{font-size:13.5px;color:var(--text)}
+.open-to{margin-top:30px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.open-to b{color:var(--muted);font-weight:500}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--border-soft);padding:30px 0 44px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.foot a{color:var(--dim)}
+.foot a:hover{color:var(--accent)}
+
+/* reveal animation — only when JS is active (no-js fallback keeps content visible) */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:720px){
+  .nav-links{display:none}
+  .nav-toggle{display:block}
+  .hero{padding:56px 0 48px}
+  .hero-top{gap:16px}
+  .hero-photo{width:72px;height:72px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .case-grid{grid-template-columns:1fr;gap:2px 0}
+  .case-grid dt{margin-top:10px;padding-top:0}
+  .skills-grid,.edu-grid{grid-template-columns:1fr}
+  .photo-row,.ach-duo{grid-template-columns:1fr}
+  .ach-single{grid-template-columns:1fr}
+  .more-grid,.communities{grid-template-columns:1fr}
+  .contact-links{grid-template-columns:1fr}
+  .case-head{flex-direction:column;gap:2px}
+  section{padding:52px 0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">kajarnak<em>_</em></a>
+    <div class="nav-links">
+      <a href="#about" data-en="About" data-fr="À propos">About</a>
+      <a href="#projects" data-en="Projects" data-fr="Projets">Projects</a>
+      <a href="#leadership" data-en="Leadership" data-fr="Leadership">Leadership</a>
+      <a href="#achievements" data-en="Achievements" data-fr="Distinctions">Achievements</a>
+      <a href="#contact" data-en="Contact" data-fr="Contact">Contact</a>
+      <a href="Kajarnak_Resume.pdf" class="cv-btn" target="_blank" data-en="Résumé" data-fr="CV">Résumé</a>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">FR</button>
+    </div>
+    <button class="nav-toggle" onclick="document.getElementById('mmenu').classList.toggle('open')" aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mmenu">
+    <a href="#about" data-en="About" data-fr="À propos">About</a>
+    <a href="#projects" data-en="Projects" data-fr="Projets">Projects</a>
+    <a href="#leadership" data-en="Leadership" data-fr="Leadership">Leadership</a>
+    <a href="#achievements" data-en="Achievements" data-fr="Distinctions">Achievements</a>
+    <a href="#education" data-en="Education & Certifications" data-fr="Formation & Certifications">Education & Certifications</a>
+    <a href="#contact" data-en="Contact" data-fr="Contact">Contact</a>
+    <a href="Kajarnak_Resume.pdf" target="_blank" data-en="Download Résumé (PDF)" data-fr="Télécharger le CV (PDF)">Download Résumé (PDF)</a>
+    <a href="#" onclick="toggleLang();return false;"><span data-en="Passer en français" data-fr="Switch to English">Passer en français</span></a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="hero-photo"><img src="images/photo.jpg" alt="Dossou Kajarnak LOKOSSOU"></div>
+      <div>
+        <div class="status"><span class="dot"></span><span data-en="Open to opportunities — internships, freelance, hackathons" data-fr="Ouvert aux opportunités — stages, freelance, hackathons">Open to opportunities — internships, freelance, hackathons</span></div>
+        <div style="font-size:14px;color:var(--muted)">LOKOSSOU Dossou Kajarnak</div>
+      </div>
+    </div>
+
+    <h1><span data-en="I build AI-powered solutions for real-world problems in Africa." data-fr="Je construis des solutions d'IA pour des problèmes réels en Afrique.">I build AI-powered solutions for real-world problems in Africa.</span></h1>
+
+    <div class="role">
+      <b>AI Builder</b> · Machine Learning · Full-Stack Developer · Founder <b>@ Kajarnak Tech</b>
+    </div>
+
+    <p class="lead" data-en="Self-taught from Cotonou, Benin. Laureate of the National AI Olympiad (NOAI Bénin 2026), participant at the International Olympiad in Artificial Intelligence (IOAI 2026). I ship open-source tools — from computer vision to RAG systems — that turn local problems into buildable problems." data-fr="Autodidacte de Cotonou, Bénin. Lauréat de l'Olympiade Nationale d'IA (NOAI Bénin 2026), participant à l'Olympiade Internationale d'Intelligence Artificielle (IOAI 2026). Je développe des outils open source — de la vision par ordinateur aux systèmes RAG — qui transforment les problèmes locaux en problèmes constructibles.">Self-taught from Cotonou, Benin. Laureate of the National AI Olympiad (NOAI Bénin 2026), participant at the International Olympiad in Artificial Intelligence (IOAI 2026). I ship open-source tools — from computer vision to RAG systems — that turn local problems into buildable problems.</p>
+
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-primary" data-en="View my work" data-fr="Voir mon travail">View my work
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+      <a href="Kajarnak_Resume.pdf" target="_blank" class="btn btn-ghost" data-en="Download CV" data-fr="Télécharger le CV">Download CV
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+      </a>
+      <a href="https://github.com/KajarnakLOKOSSOU2008" target="_blank" class="btn btn-ghost">GitHub
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8m9 0v9"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-meta">
+      <span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Cotonou, Benin
+      </span>
+      <span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/></svg>
+        KajarnakTechIA@outlook.com
+      </span>
+      <span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        UTC+1 · GMT+1
+      </span>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title" data-en="About" data-fr="À propos">About</h2>
+      <span class="sec-line"></span>
+    </div>
+
+    <p class="body" data-en="I'm a computer science student and self-taught AI builder based in Cotonou, Benin. My path into AI started with a simple observation: the problems I see every day — crop losses, slow document work, limited access to expert advice — are exactly the kind of problems machine learning can solve. So instead of waiting, I started building." data-fr="Je suis étudiant en informatique et builder IA autodidacte, basé à Cotonou, Bénin. mon parcours dans l'IA a commencé par une observation simple : les problèmes que je vois chaque jour — pertes de récoltes, lenteur du traitement documentaire, accès limité aux conseils d'experts — sont exactement ceux que le machine learning peut résoudre. Alors, au lieu d'attendre, j'ai commencé à construire.">I'm a computer science student and self-taught AI builder based in Cotonou, Benin. My path into AI started with a simple observation: the problems I see every day — crop losses, slow document work, limited access to expert advice — are exactly the kind of problems machine learning can solve. So instead of waiting, I started building.</p>
+
+    <p class="body" data-en="Over the past two years I shipped <b>25+ open-source Python projects</b>, earned the <b>IBM Data Science</b> and <b>IBM Machine Learning</b> professional certificates, and became a laureate of the <b>NOAI Bénin 2026</b> — the national AI Olympiad organized at Sèmè City. That result led me to compete at the <b>International Olympiad in Artificial Intelligence (IOAI) 2026</b> and earn <b>Honors at ICSC 2026</b>." data-fr="En deux ans, j'ai livré <b>plus de 25 projets Python open source</b>, obtenu les certificats professionnels <b>IBM Data Science</b> et <b>IBM Machine Learning</b>, et je suis devenu lauréat de la <b>NOAI Bénin 2026</b> — l'Olympiade Nationale d'Intelligence Artificielle organisée à Sèmè City. Ce résultat m'a conduit à participer à l'<b>Olympiade Internationale d'IA (IOAI 2026)</b> et à obtenir des <b>Honors à l'ICSC 2026</b>.">Over the past two years I shipped <b>25+ open-source Python projects</b>, earned the <b>IBM Data Science</b> and <b>IBM Machine Learning</b> professional certificates, and became a laureate of the <b>NOAI Bénin 2026</b> — the national AI Olympiad organized at Sèmè City. That result led me to compete at the <b>International Olympiad in Artificial Intelligence (IOAI) 2026</b> and earn <b>Honors at ICSC 2026</b>.</p>
+
+    <p class="body" data-en="I'm currently pursuing a <b>Bachelor's in Computer Science at University of the People</b> (online, USA) while studying Sociology at the <b>Université d'Abomey-Calavi</b> — because I believe technology only creates impact when it understands people. My 2026 goal: expand into mobile development with <b>Flutter</b>." data-fr="Je poursuis actuellement un <b>Bachelor en informatique à University of the People</b> (en ligne, USA) tout en étudiant la Sociologie à l'<b>Université d'Abomey-Calavi</b> — car je crois que la technologie ne crée un impact que si elle comprend les humains. Objectif 2026 : m'étendre au développement mobile avec <b>Flutter</b>.">I'm currently pursuing a <b>Bachelor's in Computer Science at University of the People</b> (online, USA) while studying Sociology at the <b>Université d'Abomey-Calavi</b> — because I believe technology only creates impact when it understands people. My 2026 goal: expand into mobile development with <b>Flutter</b>.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="n">37</div><div class="l" data-en="public repos" data-fr="repos publics">public repos</div></div>
+      <div class="stat"><div class="n">25+</div><div class="l" data-en="projects built" data-fr="projets réalisés">projects built</div></div>
+      <div class="stat"><div class="n">9</div><div class="l" data-en="certifications" data-fr="certifications">certifications</div></div>
+      <div class="stat"><div class="n">3</div><div class="l" data-en="olympiad honors" data-fr="honneurs olympiades">olympiad honors</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title" data-en="Featured Work" data-fr="Projets phares">Featured Work</h2>
+      <span class="sec-line"></span>
+    </div>
+
+    <!-- CASE 1 : AGRI_SMART -->
+    <article class="case">
+      <div class="case-head">
+        <h3 class="case-title">AGRI_SMART</h3>
+        <span class="case-year">2025</span>
+      </div>
+      <div class="case-tagline" data-en="Smart agriculture platform — crop disease detection & yield prediction" data-fr="Plateforme d'agriculture intelligente — détection de maladies & prédiction de rendement">Smart agriculture platform — crop disease detection & yield prediction</div>
+      <dl class="case-grid">
+        <dt data-en="Problem" data-fr="Problème">Problem</dt>
+        <dd data-en="Smallholder farmers in Benin face crop diseases and unpredictable yields, with little access to agronomy experts." data-fr="Les petits producteurs béninois font face aux maladies des cultures et à des rendements imprévisibles, avec un accès limité aux experts en agronomie.">Smallholder farmers in Benin face crop diseases and unpredictable yields, with little access to agronomy experts.</dd>
+        <dt data-en="Solution" data-fr="Solution">Solution</dt>
+        <dd data-en="A platform that detects crop diseases from leaf images and estimates yields with ML models, designed for low-resource contexts." data-fr="Une plateforme qui détecte les maladies des cultures à partir d'images de feuilles et estime les rendements avec des modèles ML, conçue pour les contextes à faibles ressources.">A platform that detects crop diseases from leaf images and estimates yields with ML models, designed for low-resource contexts.</dd>
+        <dt data-en="Role" data-fr="Rôle">Role</dt>
+        <dd data-en="Solo builder — problem research, data preparation, model training, interface." data-fr="Builder solo — recherche du problème, préparation des données, entraînement des modèles, interface.">Solo builder — problem research, data preparation, model training, interface.</dd>
+        <dt data-en="Result" data-fr="Résultat">Result</dt>
+        <dd data-en="End-to-end open-source prototype connecting agronomy and machine learning for the Beninese ecosystem." data-fr="Prototype open source de bout en bout reliant l'agronomie et le machine learning pour l'écosystème béninois.">End-to-end open-source prototype connecting agronomy and machine learning for the Beninese ecosystem.</dd>
+      </dl>
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Streamlit</span>
+      </div>
+      <div class="case-links">
+        <a href="https://github.com/KajarnakLOKOSSOU2008/AGRI_SMART" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.02c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.15c0 .3.21.66.8.55A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </article>
+
+    <!-- CASE 2 : VisionGuard-CV -->
+    <article class="case">
+      <div class="case-head">
+        <h3 class="case-title">VisionGuard-CV</h3>
+        <span class="case-year">2026</span>
+      </div>
+      <div class="case-tagline" data-en="Real-time computer vision — object detection & tracking pipeline" data-fr="Vision par ordinateur en temps réel — pipeline de détection & suivi d'objets">Real-time computer vision — object detection & tracking pipeline</div>
+      <dl class="case-grid">
+        <dt data-en="Problem" data-fr="Problème">Problem</dt>
+        <dd data-en="Organizations need affordable real-time video analysis that doesn't depend on expensive cloud services." data-fr="Les organisations ont besoin d'une analyse vidéo temps réel abordable, sans dépendre de services cloud coûteux.">Organizations need affordable real-time video analysis that doesn't depend on expensive cloud services.</dd>
+        <dt data-en="Solution" data-fr="Solution">Solution</dt>
+        <dd data-en="A modular computer vision pipeline for real-time object detection and tracking, structured to plug into any camera feed or API." data-fr="Un pipeline de vision par ordinateur modulaire pour la détection et le suivi d'objets en temps réel, conçu pour se connecter à n'importe quel flux caméra ou API.">A modular computer vision pipeline for real-time object detection and tracking, structured to plug into any camera feed or API.</dd>
+        <dt data-en="Role" data-fr="Rôle">Role</dt>
+        <dd data-en="Architect & developer — pipeline design, model integration, documentation." data-fr="Architecte & développeur — conception du pipeline, intégration des modèles, documentation.">Architect & developer — pipeline design, model integration, documentation.</dd>
+        <dt data-en="Result" data-fr="Résultat">Result</dt>
+        <dd data-en="Open-source reference implementation, documented for reuse in security and monitoring scenarios." data-fr="Implémentation open source de référence, documentée pour réutilisation dans des scénarios de sécurité et de monitoring.">Open-source reference implementation, documented for reuse in security and monitoring scenarios.</dd>
+      </dl>
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">Computer Vision</span><span class="tag">Real-time</span>
+      </div>
+      <div class="case-links">
+        <a href="https://github.com/KajarnakLOKOSSOU2008/VisionGuard-CV" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.02c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.15c0 .3.21.66.8.55A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </article>
+
+    <!-- CASE 3 : RAG-Chatbot-Engine -->
+    <article class="case">
+      <div class="case-head">
+        <h3 class="case-title">RAG-Chatbot-Engine</h3>
+        <span class="case-year">2026</span>
+      </div>
+      <div class="case-tagline" data-en="Retrieval-Augmented Generation chatbot on a vector knowledge base" data-fr="Chatbot RAG (génération augmentée par récupération) sur base de connaissances vectorielle">Retrieval-Augmented Generation chatbot on a vector knowledge base</div>
+      <dl class="case-grid">
+        <dt data-en="Problem" data-fr="Problème">Problem</dt>
+        <dd data-en="LLMs hallucinate when asked about private or domain-specific knowledge they were never trained on." data-fr="Les LLMs hallucinent quand on les interroge sur des connaissances privées ou spécifiques qu'ils n'ont jamais vues.">LLMs hallucinate when asked about private or domain-specific knowledge they were never trained on.</dd>
+        <dt data-en="Solution" data-fr="Solution">Solution</dt>
+        <dd data-en="A RAG engine that indexes documents into a vector database, retrieves the most relevant passages, and grounds the model's answers in them." data-fr="Un moteur RAG qui indexe des documents dans une base vectorielle, récupère les passages les plus pertinents et ancre les réponses du modèle dans ces sources.">A RAG engine that indexes documents into a vector database, retrieves the most relevant passages, and grounds the model's answers in them.</dd>
+        <dt data-en="Role" data-fr="Rôle">Role</dt>
+        <dd data-en="Builder — retrieval design, embedding pipeline, evaluation of answer quality." data-fr="Builder — conception de la récupération, pipeline d'embeddings, évaluation de la qualité des réponses.">Builder — retrieval design, embedding pipeline, evaluation of answer quality.</dd>
+        <dt data-en="Result" data-fr="Résultat">Result</dt>
+        <dd data-en="A reusable chatbot engine for building assistants that answer from any document collection." data-fr="Un moteur de chatbot réutilisable pour construire des assistants qui répondent à partir de n'importe quelle collection de documents.">A reusable chatbot engine for building assistants that answer from any document collection.</dd>
+      </dl>
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">Vector DB</span><span class="tag">Embeddings</span><span class="tag">NLP</span><span class="tag">LLM</span>
+      </div>
+      <div class="case-links">
+        <a href="https://github.com/KajarnakLOKOSSOU2008/RAG-Chatbot-Engine" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.02c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.15c0 .3.21.66.8.55A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </article>
+
+    <!-- CASE 4 : SmartPredict-ML -->
+    <article class="case">
+      <div class="case-head">
+        <h3 class="case-title">SmartPredict-ML</h3>
+        <span class="case-year">2026</span>
+      </div>
+      <div class="case-tagline" data-en="Auto-ML platform — from raw dataset to trained model" data-fr="Plateforme Auto-ML — du dataset brut au modèle entraîné">Auto-ML platform — from raw dataset to trained model</div>
+      <dl class="case-grid">
+        <dt data-en="Problem" data-fr="Problème">Problem</dt>
+        <dd data-en="Non-experts who own data rarely have the skills to train and compare machine learning models." data-fr="Les non-experts qui possèdent des données n'ont rarement les compétences pour entraîner et comparer des modèles de machine learning.">Non-experts who own data rarely have the skills to train and compare machine learning models.</dd>
+        <dt data-en="Solution" data-fr="Solution">Solution</dt>
+        <dd data-en="A platform where users upload a dataset and the system auto-cleans it, trains several models, compares their scores and exposes the best one." data-fr="Une plateforme où l'utilisateur charge un dataset et le système le nettoie automatiquement, entraîne plusieurs modèles, compare leurs scores et expose le meilleur.">A platform where users upload a dataset and the system auto-cleans it, trains several models, compares their scores and exposes the best one.</dd>
+        <dt data-en="Role" data-fr="Rôle">Role</dt>
+        <dd data-en="Builder — pipeline automation, model selection logic, interface." data-fr="Builder — automatisation du pipeline, logique de sélection des modèles, interface.">Builder — pipeline automation, model selection logic, interface.</dd>
+        <dt data-en="Result" data-fr="Résultat">Result</dt>
+        <dd data-en="ML made accessible to non-specialists — one upload away from a working prediction model." data-fr="Le ML rendu accessible aux non-spécialistes — à un seul upload d'un modèle prédictif fonctionnel.">ML made accessible to non-specialists — one upload away from a working prediction model.</dd>
+      </dl>
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Streamlit</span><span class="tag">Auto-ML</span>
+      </div>
+      <div class="case-links">
+        <a href="https://github.com/KajarnakLOKOSSOU2008/SmartPredict-ML" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.02c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.15c0 .3.21.66.8.55A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </article>
+
+    <!-- CASE 5 : AI-Document-Analyzer -->
+    <article class="case">
+      <div class="case-head">
+        <h3 class="case-title">AI-Document-Analyzer</h3>
+        <span class="case-year">2026</span>
+      </div>
+      <div class="case-tagline" data-en="NLP SaaS — document analysis, summarization & entity extraction" data-fr="SaaS NLP — analyse de documents, résumé & extraction d'entités">NLP SaaS — document analysis, summarization & entity extraction</div>
+      <dl class="case-grid">
+        <dt data-en="Problem" data-fr="Problème">Problem</dt>
+        <dd data-en="Reading long reports and extracting the key information manually is slow and error-prone." data-fr="Lire de longs rapports et en extraire manuellement les informations clés est lent et source d'erreurs.">Reading long reports and extracting the key information manually is slow and error-prone.</dd>
+        <dt data-en="Solution" data-fr="Solution">Solution</dt>
+        <dd data-en="A Streamlit-based SaaS application that analyzes documents with NLP: summaries, named entities, key topics and classification." data-fr="Une application SaaS basée sur Streamlit qui analyse des documents avec le NLP : résumés, entités nommées, thèmes clés et classification.">A Streamlit-based SaaS application that analyzes documents with NLP: summaries, named entities, key topics and classification.</dd>
+        <dt data-en="Role" data-fr="Rôle">Role</dt>
+        <dd data-en="Builder — NLP pipeline, product design, deployment." data-fr="Builder — pipeline NLP, design produit, déploiement.">Builder — NLP pipeline, product design, deployment.</dd>
+        <dt data-en="Result" data-fr="Résultat">Result</dt>
+        <dd data-en="A working SaaS prototype demonstrating the full path from raw text to structured insight." data-fr="Un prototype SaaS fonctionnel démontrant le chemin complet du texte brut à l'insight structuré.">A working SaaS prototype demonstrating the full path from raw text to structured insight.</dd>
+      </dl>
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Streamlit</span><span class="tag">SaaS</span>
+      </div>
+      <div class="case-links">
+        <a href="https://github.com/KajarnakLOKOSSOU2008/AI-Document-Analyzer" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.02c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.15c0 .3.21.66.8.55A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </article>
+
+    <h3 class="sub" data-en="Other builds on GitHub" data-fr="Autres réalisations sur GitHub" style="margin-top:34px">Other builds on GitHub</h3>
+    <div class="more-grid">
+      <a class="more-item" href="https://github.com/KajarnakLOKOSSOU2008/DataPipeline-ETL" target="_blank"><span>DataPipeline-ETL — ETL framework</span><span class="arrow">↗</span></a>
+      <a class="more-item" href="https://github.com/KajarnakLOKOSSOU2008/API-Gateway-Microservices" target="_blank"><span>API-Gateway-Microservices</span><span class="arrow">↗</span></a>
+      <a class="more-item" href="https://github.com/KajarnakLOKOSSOU2008/MedScan-AI" target="_blank"><span>MedScan-AI — medical imaging</span><span class="arrow">↗</span></a>
+      <a class="more-item" href="https://github.com/KajarnakLOKOSSOU2008/KajarnakAI" target="_blank"><span>KajarnakAI — AI assistant platform</span><span class="arrow">↗</span></a>
+      <a class="more-item" href="https://github.com/KajarnakLOKOSSOU2008/DataFlow" target="_blank"><span>DataFlow — analytics engine</span><span class="arrow">↗</span></a>
+      <a class="more-item" href="https://github.com/KajarnakLOKOSSOU2008/DevPilot" target="_blank"><span>DevPilot — AI coding assistant</span><span class="arrow">↗</span></a>
+      <a class="more-item" href="https://github.com/KajarnakLOKOSSOU2008/PyFR" target="_blank"><span>PyFR — Python en Français</span><span class="arrow">↗</span></a>
+      <a class="more-item" href="https://github.com/KajarnakLOKOSSOU2008/artificial_brain" target="_blank"><span>artificial_brain — neural simulator</span><span class="arrow">↗</span></a>
+    </div>
+    <p class="more-note" data-en="…and 25+ more experiments, notebooks and tools → github.com/KajarnakLOKOSSOU2008" data-fr="…et 25+ autres expérimentations, notebooks et outils → github.com/KajarnakLOKOSSOU2008">…and 25+ more experiments, notebooks and tools → github.com/KajarnakLOKOSSOU2008</p>
+  </div>
+</section>
+<section id="skills">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title" data-en="Skills" data-fr="Compétences">Skills</h2>
+      <span class="sec-line"></span>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-block">
+        <h3><span class="sq"></span>AI & Machine Learning</h3>
+        <div class="tags">
+          <span class="tag-lg">Python</span>
+          <span class="tag-lg">Machine Learning</span>
+          <span class="tag-lg">NLP</span>
+          <span class="tag-lg">Computer Vision</span>
+          <span class="tag-lg">scikit-learn</span>
+          <span class="tag-lg">Pandas · NumPy</span>
+          <span class="tag-lg">Jupyter · Colab</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h3><span class="sq"></span>Development</h3>
+        <div class="tags">
+          <span class="tag-lg">JavaScript</span>
+          <span class="tag-lg">HTML · CSS</span>
+          <span class="tag-lg">Streamlit</span>
+          <span class="tag-lg">Git · GitHub</span>
+          <span class="tag-lg">REST APIs</span>
+          <span class="tag-lg">Linux · Shell</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="learning">
+      <b data-en="Now learning (2026 goal):" data-fr="En cours d'apprentissage (objectif 2026) :">Now learning (2026 goal):</b>
+      <span data-en="Flutter for cross-platform mobile development — to bring my AI tools to Android users in Benin." data-fr="Flutter pour le développement mobile cross-platform — pour porter mes outils IA sur Android au Bénin.">Flutter for cross-platform mobile development — to bring my AI tools to Android users in Benin.</span>
+    </div>
+  </div>
+</section>
+
+<section id="leadership">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title" data-en="Leadership & Impact" data-fr="Leadership & Impact">Leadership & Impact</h2>
+      <span class="sec-line"></span>
+    </div>
+
+    <div class="lead-item">
+      <h3>Kajarnak Tech <span class="yr">2024 — present</span></h3>
+      <p data-en="Founder of a digital studio based in Benin that builds web, mobile and AI solutions for clients — and a vehicle to mentor younger developers and show that world-class products can be built from Cotonou." data-fr="Fondateur d'un studio digital basé au Bénin qui construit des solutions web, mobiles et IA pour ses clients — et un véhicule pour encadrer des développeurs plus jeunes et démontrer que des produits de classe mondiale peuvent être construits depuis Cotonou.">Founder of a digital studio based in Benin that builds web, mobile and AI solutions for clients — and a vehicle to mentor younger developers and show that world-class products can be built from Cotonou.</p>
+    </div>
+
+    <div class="lead-item">
+      <h3 data-en="Building the AI community in Benin" data-fr="Faire grandir la communauté IA au Bénin"><span data-en="Building the AI community in Benin" data-fr="Faire grandir la communauté IA au Bénin">Building the AI community in Benin</span> <span class="yr" data-en="active member — 5 communities" data-fr="membre actif — 5 communautés">active member — 5 communities</span></h3>
+      <p data-en="I learn in public and give back: sharing what I build, exchanging with peers, and helping demystify AI for young students who think it's out of reach." data-fr="J'apprends en public et je rends la pareille : je partage ce que je construis, j'échange avec mes pairs et j'aide à démystifier l'IA pour les jeunes étudiants qui pensent que c'est inaccessible.">I learn in public and give back: sharing what I build, exchanging with peers, and helping demystify AI for young students who think it's out of reach.</p>
+      <div class="communities">
+        <div class="comm"><b>Benin AI Community</b><span data-en="Core ecosystem of Beninese AI practitioners" data-fr="Écosystème central des praticiens béninois de l'IA">Core ecosystem of Beninese AI practitioners</span></div>
+        <div class="comm"><b>Club IA Bénin Excellence</b><span data-en="Advanced peer-learning group" data-fr="Groupe d'apprentissage avancé entre pairs">Advanced peer-learning group</span></div>
+        <div class="comm"><b>IndabaX Benin</b><span data-en="Local chapter of Deep Learning Indaba" data-fr="Chapitre local du Deep Learning Indaba">Local chapter of Deep Learning Indaba</span></div>
+        <div class="comm"><b>Isheero</b><span data-en="African tech talent community" data-fr="Communauté africaine de talents tech">African tech talent community</span></div>
+        <div class="comm"><b>10000 Codeurs</b><span data-en="Pan-African coding movement" data-fr="Mouvement panafricain de codeurs">Pan-African coding movement</span></div>
+        <div class="comm"><b data-en="Hackathons & olympiads" data-fr="Hackathons & olympiades">Hackathons & olympiads</b><span data-en="Regular competitor — NOAI, ICSC, Global AI Hackathon applicant" data-fr="Compétiteur régulier — NOAI, ICSC, candidat Global AI Hackathon">Regular competitor — NOAI, ICSC, Global AI Hackathon applicant</span></div>
+      </div>
+    </div>
+
+    <div class="photo-row">
+      <div class="photo-card">
+        <img src="images/nlp-workshop.jpg" alt="NLP workshop" loading="lazy">
+        <div class="photo-cap" data-en="AI knowledge sharing — NLP workshop with the community" data-fr="Partage de connaissances IA — atelier NLP avec la communauté">AI knowledge sharing — NLP workshop with the community</div>
+      </div>
+      <div class="photo-card">
+        <img src="images/team-collab.jpg" alt="Team collaboration" loading="lazy">
+        <div class="photo-cap" data-en="Building with a small team — the Kajarnak Tech way" data-fr="Construire en petite équipe — la voie Kajarnak Tech">Building with a small team — the Kajarnak Tech way</div>
+      </div>
+      <div class="photo-card">
+        <img src="images/community-group.jpg" alt="Community event" loading="lazy">
+        <div class="photo-cap" data-en="Tech community meetups — networking & peer learning" data-fr="Rencontres de la communauté tech — networking & apprentissage entre pairs">Tech community meetups — networking & peer learning</div>
+      </div>
+      <div class="photo-card">
+        <img src="images/benin-lab.jpg" alt="Tech lab in Benin" loading="lazy">
+        <div class="photo-cap" data-en="The next generation — tech labs in Beninese universities" data-fr="La nouvelle génération — labos tech dans les universités béninoises">The next generation — tech labs in Beninese universities</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title" data-en="Achievements" data-fr="Distinctions">Achievements</h2>
+      <span class="sec-line"></span>
+    </div>
+
+    <!-- NOAI — featured with real photos -->
+    <div class="ach">
+      <div class="ach-img"><img src="images/noai-award.jpg" alt="NOAI Bénin award ceremony at Sèmè City" loading="lazy"></div>
+      <div class="ach-body">
+        <div class="yr">2026 · BENIN</div>
+        <h3 data-en="Laureate — NOAI Bénin (National AI Olympiad)" data-fr="Lauréat — NOAI Bénin (Olympiade Nationale d'IA)">Laureate — NOAI Bénin (National AI Olympiad)</h3>
+        <p data-en="Selected among the laureates of the first National Artificial Intelligence Olympiad of Benin, organized at Sèmè City (Cotonou) — the competition that identifies and rewards the country's most promising young AI talents." data-fr="Sélectionné parmi les lauréats de la première Olympiade Nationale d'Intelligence Artificielle du Bénin, organisée à Sèmè City (Cotonou) — la compétition qui identifie et récompense les jeunes talents les plus prometteurs du pays en IA.">Selected among the laureates of the first National Artificial Intelligence Olympiad of Benin, organized at Sèmè City (Cotonou) — the competition that identifies and rewards the country's most promising young AI talents.</p>
+        <div class="ach-duo">
+          <div class="photo-card">
+            <img src="images/noai-handshake.jpg" alt="NOAI Bénin prize ceremony" loading="lazy">
+            <div class="photo-cap" data-en="NOAI Bénin — prize ceremony at Sèmè City" data-fr="NOAI Bénin — cérémonie de remise des prix à Sèmè City">NOAI Bénin — prize ceremony at Sèmè City</div>
+          </div>
+          <div class="photo-card">
+            <img src="images/noai-award.jpg" alt="NOAI Bénin awards" loading="lazy">
+            <div class="photo-cap" data-en="NOAI Bénin — winners honored with equipment awards" data-fr="NOAI Bénin — les lauréats récompensés avec des équipements">NOAI Bénin — winners honored with equipment awards</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IOAI -->
+    <div class="ach">
+      <div class="ach-img"><img src="images/ioai-2026.jpg" alt="IOAI 2026" loading="lazy"></div>
+      <div class="ach-body">
+        <div class="yr">2026 · INTERNATIONAL</div>
+        <h3 data-en="Participant — IOAI 2026 (International Olympiad in AI)" data-fr="Participant — IOAI 2026 (Olympiade Internationale d'IA)">Participant — IOAI 2026 (International Olympiad in AI)</h3>
+        <p data-en="Competed at the International Olympiad in Artificial Intelligence — the world's premier AI competition for high-school students, alongside national teams from across the globe." data-fr="Compétiteur à l'Olympiade Internationale d'Intelligence Artificielle — la plus grande compétition mondiale d'IA pour lycéens, aux côtés d'équipes nationales du monde entier.">Competed at the International Olympiad in Artificial Intelligence — the world's premier AI competition for high-school students, alongside national teams from across the globe.</p>
+        <div class="ach-duo">
+          <div class="photo-card">
+            <img src="images/ioai-closing.jpg" alt="IOAI closing ceremony" loading="lazy">
+            <div class="photo-cap" data-en="IOAI — closing ceremony, national teams & certificates" data-fr="IOAI — cérémonie de clôture, équipes nationales & certificats">IOAI — closing ceremony, national teams & certificates</div>
+          </div>
+          <div class="photo-card">
+            <img src="images/ioai-stage.jpg" alt="IOAI stage" loading="lazy">
+            <div class="photo-cap" data-en="IOAI — medal ceremony on the international stage" data-fr="IOAI — cérémonie des médailles sur la scène internationale">IOAI — medal ceremony on the international stage</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ICSC + hackathon -->
+    <div class="ach-list">
+      <div class="ach-row">
+        <span class="icon">2026</span>
+        <div>
+          <h4 data-en="Honors — ICSC (International Computer Science Competition)" data-fr="Honors — ICSC (Compétition Internationale d'Informatique)">Honors — ICSC (International Computer Science Competition)</h4>
+          <p data-en="Recognized with Honors in the international computer science competition, alongside participants from dozens of countries." data-fr="Reconnu avec des Honors à la compétition internationale d'informatique, aux côtés de participants de dizaines de pays.">Recognized with Honors in the international computer science competition, alongside participants from dozens of countries.</p>
+        </div>
+      </div>
+      <div class="ach-row">
+        <span class="icon">2026</span>
+        <div>
+          <h4 data-en="Applicant — Hack-Nation's Global AI Hackathon" data-fr="Candidat — Hack-Nation's Global AI Hackathon">Applicant — Hack-Nation's Global AI Hackathon</h4>
+          <p data-en="Applying the same builder mindset to global AI challenges — pitching AI solutions for African contexts." data-fr="J'applique le même état d'esprit de builder aux défis mondiaux de l'IA — en proposant des solutions IA pour les contextes africains.">Applying the same builder mindset to global AI challenges — pitching AI solutions for African contexts.</p>
+        </div>
+      </div>
+      <div class="ach-row">
+        <span class="icon">2025</span>
+        <div>
+          <h4 data-en="Baccalauréat série D — Mention Bien" data-fr="Baccalauréat série D — Mention Bien">Baccalauréat série D — Mention Bien</h4>
+          <p data-en="Graduated with honors (Mention Bien) from CEG Le Nokoué — BEPC with highest honors (Mention Très Bien, 2022)." data-fr="Diplômé avec mention Bien du CEG Le Nokoué — BEPC avec Mention Très Bien (2022).">Graduated with honors (Mention Bien) from CEG Le Nokoué — BEPC with highest honors (Mention Très Bien, 2022).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <h2 class="sec-title" data-en="Education & Certifications" data-fr="Formation & Certifications">Education & Certifications</h2>
+      <span class="sec-line"></span>
+    </div>
+
+    <div class="edu-grid">
+      <div>
+        <h3 class="sub" data-en="Education" data-fr="Formation">Education</h3>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="yr">2026 — in progress</div>
+            <h4>B.Sc. Computer Science — University of the People</h4>
+            <p data-en="Online (USA) — accredited, tuition-free American university" data-fr="En ligne (USA) — université américaine accréditée sans frais de scolarité">Online (USA) — accredited, tuition-free American university</p>
+          </div>
+          <div class="tl-item">
+            <div class="yr">2026 — in progress</div>
+            <h4>Machine Learning Engineering — DataCamp</h4>
+            <p data-en="Professional career track" data-fr="Parcours professionnel certifiant">Professional career track</p>
+          </div>
+          <div class="tl-item">
+            <div class="yr">2025 — present</div>
+            <h4 data-en="Licence 1 Sociologie — Université d'Abomey-Calavi" data-fr="Licence 1 Sociologie — Université d'Abomey-Calavi">Licence 1 Sociologie — Université d'Abomey-Calavi</h4>
+            <p data-en="Understanding the human side of the problems technology solves" data-fr="Comprendre la dimension humaine des problèmes que la technologie résout">Understanding the human side of the problems technology solves</p>
+          </div>
+          <div class="tl-item">
+            <div class="yr">2025</div>
+            <h4 data-en="Baccalauréat série D — Mention Bien" data-fr="Baccalauréat série D — Mention Bien">Baccalauréat série D — Mention Bien</h4>
+            <p>CEG Le Nokoué, Benin</p>
+          </div>
+          <div class="tl-item">
+            <div class="yr">2022</div>
+            <h4>BEPC — Mention Très Bien</h4>
+            <p data-en="Highest honors" data-fr="Plus haute mention">Highest honors</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="sub" data-en="Certifications" data-fr="Certifications">Certifications</h3>
+        <div class="cert-list">
+          <div class="cert-row"><span class="name">IBM Data Science Professional</span><span class="issuer">Coursera</span></div>
+          <div class="cert-row"><span class="name">IBM Machine Learning Professional</span><span class="issuer">Coursera</span></div>
+          <div class="cert-row"><span class="name">Associate AI Engineer for Data Scientists</span><span class="issuer">DataCamp · 2026</span></div>
+          <div class="cert-row"><span class="name">Python Developer</span><span class="issuer">DataCamp</span></div>
+          <div class="cert-row"><span class="name">Data Analysis with Python</span><span class="issuer">freeCodeCamp · 2026</span></div>
+          <div class="cert-row"><span class="name">Machine Learning with Python</span><span class="issuer">freeCodeCamp</span></div>
+          <div class="cert-row"><span class="name">Scientific Computing with Python</span><span class="issuer">freeCodeCamp</span></div>
+          <div class="cert-row"><span class="name">Python</span><span class="issuer">Coursera</span></div>
+          <div class="cert-row"><span class="name">Python</span><span class="issuer">Saylor Academy</span></div>
+        </div>
+        <h3 class="sub" style="margin-top:24px" data-en="Languages" data-fr="Langues">Languages</h3>
+        <div class="langs">
+          <span class="lang-chip" data-en="French — native" data-fr="Français — natif">French — native</span>
+          <span class="lang-chip" data-en="English — B1 (EF SET)" data-fr="Anglais — B1 (EF SET)">English — B1 (EF SET)</span>
+        </div>
+        <h3 class="sub" style="margin-top:24px" data-en="Soft skills" data-fr="Qualités">Soft skills</h3>
+        <div class="langs">
+          <span class="lang-chip" data-en="Autonomy" data-fr="Autonomie">Autonomy</span>
+          <span class="lang-chip" data-en="Creativity" data-fr="Créativité">Creativity</span>
+          <span class="lang-chip" data-en="Critical thinking" data-fr="Esprit critique">Critical thinking</span>
+          <span class="lang-chip" data-en="Adaptability" data-fr="Adaptabilité">Adaptability</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <h2 class="sec-title" data-en="Contact" data-fr="Contact">Contact</h2>
+      <span class="sec-line"></span>
+    </div>
+
+    <div class="contact-big" data-en="Let's build something that matters." data-fr="Construisons quelque chose qui compte.">Let's build something that matters.</div>
+    <p class="contact-note" data-en="Whether it's an AI internship, a freelance project, a hackathon team or a scholarship opportunity — my inbox is always open. I usually reply within 24 hours." data-fr="Que ce soit un stage en IA, un projet freelance, une équipe de hackathon ou une opportunité de bourse — ma boîte mail est toujours ouverte. Je réponds généralement sous 24 heures.">Whether it's an AI internship, a freelance project, a hackathon team or a scholarship opportunity — my inbox is always open. I usually reply within 24 hours.</p>
+
+    <div class="contact-links">
+      <a class="contact-card" href="mailto:KajarnakTechIA@outlook.com">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6L22 7"/></svg>
+        <span><span class="cc-label">Email</span><span class="cc-value">KajarnakTechIA@outlook.com</span></span>
+      </a>
+      <a class="contact-card" href="https://wa.me/22943667604" target="_blank">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.38 8.38 0 0112.5 3a8.38 8.38 0 018.5 8.5z"/></svg>
+        <span><span class="cc-label">WhatsApp</span><span class="cc-value">+229 01 43 66 76 04</span></span>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/kajarnak-lokossou" target="_blank">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="var(--accent)"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        <span><span class="cc-label">LinkedIn</span><span class="cc-value">kajarnak-lokossou</span></span>
+      </a>
+      <a class="contact-card" href="https://github.com/KajarnakLOKOSSOU2008" target="_blank">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="var(--accent)"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.02c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.15c0 .3.21.66.8.55A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        <span><span class="cc-label">GitHub</span><span class="cc-value">KajarnakLOKOSSOU2008</span></span>
+      </a>
+    </div>
+
+    <div class="open-to"><b data-en="Open to:" data-fr="Ouvert à :">Open to:</b> <span data-en="AI/ML internships · freelance projects · scholarships · hackathon teams · research collaboration" data-fr="Stages IA/ML · projets freelance · bourses · équipes de hackathon · collaboration recherche">AI/ML internships · freelance projects · scholarships · hackathon teams · research collaboration</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 LOKOSSOU Dossou Kajarnak — Cotonou, Benin</span>
+    <a href="https://github.com/KajarnakLOKOSSOU2008/kajarnak-portfolio" target="_blank" data-en="Designed & built by hand — view source" data-fr="Conçu & codé à la main — voir le code">Designed & built by hand — view source</a>
+  </div>
+</footer>
+
+<script>
+/* ---- Language switcher (EN default) ---- */
+var LANG = localStorage.getItem('kajarnak-lang') || 'en';
+function applyLang(lang){
+  LANG = lang;
+  localStorage.setItem('kajarnak-lang', lang);
+  document.documentElement.lang = lang;
+  var els = document.querySelectorAll('[data-en]');
+  for(var i=0;i<els.length;i++){
+    var v = els[i].getAttribute('data-'+lang);
+    if(v !== null) els[i].innerHTML = v;
+  }
+  var btn = document.getElementById('langBtn');
+  if(btn) btn.textContent = (lang === 'en') ? 'FR' : 'EN';
+}
+function toggleLang(){ applyLang(LANG === 'en' ? 'fr' : 'en'); }
+applyLang(LANG);
+
+/* ---- Mobile menu: close on link click ---- */
+document.querySelectorAll('.mobile-menu a').forEach(function(a){
+  a.addEventListener('click', function(){ document.getElementById('mmenu').classList.remove('open'); });
+});
+
+/* ---- Reveal on scroll ---- */
+document.body.classList.add('js');
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
