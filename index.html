@@ -394,10 +394,69 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
   .hero-gradient{animation:none}
+  .marquee-track{animation:none}
+}
+
+/* ============== LOADER (Mamoor signature) ============== */
+.loader{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s ease}
+.loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-name{font-size:1.8rem;font-weight:800;letter-spacing:-.03em;margin-bottom:24px;display:flex;align-items:center;gap:2px}
+.loader-name .k-accent{color:var(--accent)}
+.loader-bar{width:220px;height:2px;background:var(--border);border-radius:4px;overflow:hidden}
+.loader-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--purple),var(--accent));background-size:200% 100%;animation:loadBar 1.4s ease forwards,loadSweep 1.4s linear infinite}
+@keyframes loadBar{0%{width:0}100%{width:100%}}
+@keyframes loadSweep{0%{background-position:0 0}100%{background-position:200% 0}}
+
+/* ============== CURSOR (Mamoor signature, desktop only) ============== */
+.cursor-dot,.cursor-ring{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;will-change:transform}
+.cursor-dot{width:6px;height:6px;background:var(--accent);mix-blend-mode:difference}
+.cursor-ring{width:34px;height:34px;border:1.5px solid var(--accent);opacity:.5;transition:width .2s,height .2s,opacity .2s,border-color .2s}
+.cursor-ring.hover{width:54px;height:54px;opacity:.85;border-color:var(--accent-light)}
+@media(max-width:768px){.cursor-dot,.cursor-ring{display:none}}
+
+/* ============== HERO STATS (Mamoor signature) ============== */
+.hero-stats{display:flex;justify-content:flex-start;gap:0;margin:28px 0 28px;flex-wrap:wrap}
+.hero-stat{padding:0 26px;border-right:1px solid var(--border);text-align:left}
+.hero-stat:first-child{padding-left:0}
+.hero-stat:last-child{border-right:none}
+.hero-stat .number{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;color:var(--text);line-height:1}
+.hero-stat .number .plus{color:var(--accent)}
+.hero-stat .label{font-size:.66rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.12em;margin-top:5px;font-family:var(--mono)}
+
+/* ============== MARQUEE (Mamoor signature) ============== */
+.marquee-container{overflow:hidden;padding:24px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface);position:relative;margin:0 -32px}
+.marquee-container::before,.marquee-container::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.marquee-container::before{left:0;background:linear-gradient(90deg,var(--surface),transparent)}
+.marquee-container::after{right:0;background:linear-gradient(270deg,var(--surface),transparent)}
+.marquee-track{display:flex;gap:36px;animation:marquee 28s linear infinite;width:max-content;padding-left:36px}
+.marquee-item{font-size:.92rem;font-weight:600;color:var(--text-muted);white-space:nowrap;display:flex;align-items:center;gap:9px;font-family:var(--mono)}
+.marquee-item .dot{color:var(--accent);font-size:.6rem}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+@media(max-width:768px){
+  .hero-stats{gap:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+  .hero-stat{padding:0 14px;min-width:78px}
+  .hero-stat .number{font-size:1.3rem}
+  .marquee-container{margin:0 -20px}
+}
+@media(max-width:480px){
+  .hero-stat .number{font-size:1.1rem}
+  .hero-stat .label{font-size:.6rem}
+  .hero-stat{padding:0 10px;min-width:70px}
 }
 </style>
 </head>
 <body class="no-js">
+
+<!-- ============== LOADER ============== -->
+<div class="loader" id="loader">
+  <div class="loader-name">kajarnak<span class="k-accent">_</span></div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- ============== CURSOR ============== -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
 
 <!-- ============== NAV ============== -->
 <nav id="nav">
@@ -445,6 +504,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       </h1>
       <p class="hero-subtitle" data-en="AI Builder & Full-Stack Developer from <strong>Cotonou, Benin</strong>. Founder of Kajarnak Tech. NOAI Bénin 2026 laureate · IOAI 2026 participant. I ship open-source AI tools — from RAG systems to personal assistants — that turn local problems into buildable problems." data-fr="AI Builder & Full-Stack Developer à <strong>Cotonou, Bénin</strong>. Fondateur de Kajarnak Tech. Lauréat NOAI Bénin 2026 · participant IOAI 2026. Je développe des outils d'IA open source — des systèmes RAG aux assistants personnels — qui transforment les problèmes locaux en problèmes constructibles.">AI Builder & Full-Stack Developer from <strong>Cotonou, Benin</strong>. Founder of Kajarnak Tech. NOAI Bénin 2026 laureate · IOAI 2026 participant. I ship open-source AI tools — from RAG systems to personal assistants — that turn local problems into buildable problems.</p>
       <div class="hero-typed" id="typed"></div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="number"><span data-count="39">0</span><span class="plus">+</span></div>
+          <div class="label" data-en="Repositories" data-fr="Dépôts">Repositories</div>
+        </div>
+        <div class="hero-stat">
+          <div class="number"><span data-count="9">0</span></div>
+          <div class="label" data-en="Certifications" data-fr="Certifs">Certifications</div>
+        </div>
+        <div class="hero-stat">
+          <div class="number"><span data-count="2">0</span></div>
+          <div class="label" data-en="AI Olympiads" data-fr="Olympiades IA">AI Olympiads</div>
+        </div>
+        <div class="hero-stat">
+          <div class="number"><span data-count="5">0</span></div>
+          <div class="label" data-en="Communities" data-fr="Communautés">Communities</div>
+        </div>
+      </div>
       <div class="hero-ctas">
         <a href="#projects" class="btn btn-primary">
           <span data-en="See my projects" data-fr="Voir mes projets">See my projects</span>
@@ -476,6 +553,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     </div>
   </div>
 </header>
+
+<!-- ============== MARQUEE ============== -->
+<div class="marquee-container">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item">Python<span class="dot">●</span></span>
+    <span class="marquee-item">FastAPI<span class="dot">●</span></span>
+    <span class="marquee-item">React<span class="dot">●</span></span>
+    <span class="marquee-item">PyTorch<span class="dot">●</span></span>
+    <span class="marquee-item">TensorFlow<span class="dot">●</span></span>
+    <span class="marquee-item">scikit-learn<span class="dot">●</span></span>
+    <span class="marquee-item">LangChain<span class="dot">●</span></span>
+    <span class="marquee-item">RAG<span class="dot">●</span></span>
+    <span class="marquee-item">ChromaDB<span class="dot">●</span></span>
+    <span class="marquee-item">FAISS<span class="dot">●</span></span>
+    <span class="marquee-item">SQLAlchemy<span class="dot">●</span></span>
+    <span class="marquee-item">JWT Auth<span class="dot">●</span></span>
+    <span class="marquee-item">Docker<span class="dot">●</span></span>
+    <span class="marquee-item">IndexedDB<span class="dot">●</span></span>
+    <span class="marquee-item">Vite<span class="dot">●</span></span>
+    <span class="marquee-item">Git<span class="dot">●</span></span>
+  </div>
+</div>
 
 <!-- ============== ABOUT ============== -->
 <section id="about">
@@ -969,6 +1068,61 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 document.body.classList.remove('no-js');
 document.body.classList.add('js');
 
+// ============== LOADER ==============
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    var l=document.getElementById('loader');
+    if(l)l.classList.add('hidden');
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      if(el.dataset.counted)return;
+      el.dataset.counted='1';
+      animateCounter(el);
+    });
+  },1300);
+});
+
+// ============== COUNTER ==============
+function animateCounter(el){
+  var target=parseInt(el.dataset.count);
+  var start=performance.now();
+  var duration=1700;
+  function step(now){
+    var progress=Math.min((now-start)/duration,1);
+    var eased=1-Math.pow(1-progress,3);
+    el.textContent=Math.floor(eased*target);
+    if(progress<1)requestAnimationFrame(step);
+    else el.textContent=target;
+  }
+  requestAnimationFrame(step);
+}
+
+// ============== CURSOR (desktop only) ==============
+(function(){
+  if('ontouchstart' in window||matchMedia('(max-width: 768px)').matches)return;
+  var dot=document.getElementById('cursorDot');
+  var ring=document.getElementById('cursorRing');
+  if(!dot||!ring)return;
+  var mouseX=0,mouseY=0,ringX=0,ringY=0;
+  document.addEventListener('mousemove',function(e){
+    mouseX=e.clientX;mouseY=e.clientY;
+    dot.style.left=(mouseX-3)+'px';
+    dot.style.top=(mouseY-3)+'px';
+  });
+  function animate(){
+    ringX+=(mouseX-ringX)*0.18;
+    ringY+=(mouseY-ringY)*0.18;
+    ring.style.left=(ringX-17)+'px';
+    ring.style.top=(ringY-17)+'px';
+    requestAnimationFrame(animate);
+  }
+  animate();
+  var hoverables='a,button,.project-card,.tech-item,.contact-card,.about-highlight,.social-link,.ach-row,.filter-btn';
+  document.querySelectorAll(hoverables).forEach(function(el){
+    el.addEventListener('mouseenter',function(){ring.classList.add('hover');});
+    el.addEventListener('mouseleave',function(){ring.classList.remove('hover');});
+  });
+})();
+
 // ============== THEME ==============
 function toggleTheme(){
   var html=document.documentElement;
@@ -1106,6 +1260,19 @@ function toggleLang(){
     });
   },{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
   document.querySelectorAll('.reveal').forEach(function(el){observer.observe(el);});
+  // Backup counter observer (in case loader hides counters before viewport)
+  var counterObs=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        var el=entry.target;
+        if(el.dataset.counted)return;
+        el.dataset.counted='1';
+        animateCounter(el);
+        counterObs.unobserve(el);
+      }
+    });
+  },{threshold:0.3});
+  document.querySelectorAll('[data-count]').forEach(function(el){counterObs.observe(el);});
 })();
 
 // ============== PROJECT FILTER ==============
