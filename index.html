@@ -400,7 +400,7 @@ footer{border-top:1px solid var(--border-soft);padding:30px 0 44px}
     <p class="body" data-en="I'm currently pursuing a <b>Bachelor's in Computer Science at University of the People</b> (online, USA) while studying Sociology at the <b>Université d'Abomey-Calavi</b> — because I believe technology only creates impact when it understands people. My 2026 goal: expand into mobile development with <b>Flutter</b>." data-fr="Je poursuis actuellement un <b>Bachelor en informatique à University of the People</b> (en ligne, USA) tout en étudiant la Sociologie à l'<b>Université d'Abomey-Calavi</b> — car je crois que la technologie ne crée un impact que si elle comprend les humains. Objectif 2026 : m'étendre au développement mobile avec <b>Flutter</b>.">I'm currently pursuing a <b>Bachelor's in Computer Science at University of the People</b> (online, USA) while studying Sociology at the <b>Université d'Abomey-Calavi</b> — because I believe technology only creates impact when it understands people. My 2026 goal: expand into mobile development with <b>Flutter</b>.</p>
 
     <div class="stats">
-      <div class="stat"><div class="n">37</div><div class="l" data-en="public repos" data-fr="repos publics">public repos</div></div>
+      <div class="stat"><div class="n">39</div><div class="l" data-en="public repos" data-fr="repos publics">public repos</div></div>
       <div class="stat"><div class="n">25+</div><div class="l" data-en="projects built" data-fr="projets réalisés">projects built</div></div>
       <div class="stat"><div class="n">9</div><div class="l" data-en="certifications" data-fr="certifications">certifications</div></div>
       <div class="stat"><div class="n">3</div><div class="l" data-en="olympiad honors" data-fr="honneurs olympiades">olympiad honors</div></div>
@@ -416,7 +416,63 @@ footer{border-top:1px solid var(--border-soft);padding:30px 0 44px}
       <span class="sec-line"></span>
     </div>
 
-    <!-- CASE 1 : AGRI_SMART -->
+    <!-- CASE 1 : KAJARAI -->
+    <article class="case">
+      <div class="case-head">
+        <h3 class="case-title">KAJARAI</h3>
+        <span class="case-year">2026</span>
+      </div>
+      <div class="case-tagline" data-en="Personal AI assistant — “Your personal AI assistant, built for Africa.”" data-fr="Assistant IA personnel — “Your personal AI assistant, built for Africa.”">Personal AI assistant — “Your personal AI assistant, built for Africa.”</div>
+      <dl class="case-grid">
+        <dt data-en="Problem" data-fr="Problème">Problem</dt>
+        <dd data-en="Learners and builders juggle separate tools for studying, coding, document analysis and tracking applications — usually behind paid API keys." data-fr="Étudiants et builders jonglent entre outils séparés pour étudier, coder, analyser des documents et suivre leurs candidatures — souvent derrière des clés API payantes.">Learners and builders juggle separate tools for studying, coding, document analysis and tracking applications — usually behind paid API keys.</dd>
+        <dt data-en="Solution" data-fr="Solution">Solution</dt>
+        <dd data-en="An open-source assistant with an AI orchestrator that routes each request to the right tool: chat, study mode, RAG document analysis, coding help, writing, opportunity tracking. It runs <b>without any API key</b> thanks to a mock AI provider — and switches to OpenAI/Gemini via a single .env line." data-fr="Un assistant open source avec un orchestrateur IA qui route chaque demande vers le bon outil : chat, mode étude, analyse de documents (RAG), aide au code, écriture, suivi d'opportunités. Il fonctionne <b>sans aucune clé API</b> grâce à un provider IA simulé — et bascule vers OpenAI/Gemini en une ligne de .env.">An open-source assistant with an AI orchestrator that routes each request to the right tool: chat, study mode, RAG document analysis, coding help, writing, opportunity tracking. It runs <b>without any API key</b> thanks to a mock AI provider — and switches to OpenAI/Gemini via a single .env line.</dd>
+        <dt data-en="Role" data-fr="Rôle">Role</dt>
+        <dd data-en="Architect & solo builder — full-stack app, RAG pipeline, tool system, security (JWT, bcrypt, AST-safe calculator)." data-fr="Architecte & builder solo — application full-stack, pipeline RAG, système d'outils, sécurité (JWT, bcrypt, calculatrice sans eval()).">Architect & solo builder — full-stack app, RAG pipeline, tool system, security (JWT, bcrypt, AST-safe calculator).</dd>
+        <dt data-en="Result" data-fr="Résultat">Result</dt>
+        <dd data-en="Executable MVP: FastAPI backend with <b>112 passing tests</b>, React landing + app, Docker setup, full documentation." data-fr="MVP exécutable : backend FastAPI avec <b>112 tests passants</b>, landing + application React, configuration Docker, documentation complète.">Executable MVP: FastAPI backend with <b>112 passing tests</b>, React landing + app, Docker setup, full documentation.</dd>
+      </dl>
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">RAG</span><span class="tag">LLM</span><span class="tag">SQLite</span><span class="tag">JWT</span>
+      </div>
+      <div class="case-links">
+        <a href="https://github.com/KajarnakLOKOSSOU2008/kajarai" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.02c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.15c0 .3.21.66.8.55A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </article>
+
+    <!-- CASE 2 : EDUBox -->
+    <article class="case">
+      <div class="case-head">
+        <h3 class="case-title">EDUBox</h3>
+        <span class="case-year">2026</span>
+      </div>
+      <div class="case-tagline" data-en="Offline-first educational platform — learning without borders, even without Internet" data-fr="Plateforme éducative offline-first — apprendre sans frontières, même sans Internet">Offline-first educational platform — learning without borders, even without Internet</div>
+      <dl class="case-grid">
+        <dt data-en="Problem" data-fr="Problème">Problem</dt>
+        <dd data-en="In low-connectivity environments, most learning platforms simply stop working when the network does — and learners lose access to their own progress." data-fr="Dans les environnements à faible connectivité, la plupart des plateformes d'apprentissage cessent de fonctionner quand le réseau tombe — et les apprenants perdent l'accès à leur propre progression.">In low-connectivity environments, most learning platforms simply stop working when the network does — and learners lose access to their own progress.</dd>
+        <dt data-en="Solution" data-fr="Solution">Solution</dt>
+        <dd data-en="An offline-first platform: courses, quizzes and progress live on the device (IndexedDB) and sync back to the server when connectivity returns. The AI Tutor keeps answering locally in demo mode." data-fr="Une plateforme offline-first : cours, quiz et progression vivent sur l'appareil (IndexedDB) et se synchronisent au retour du réseau. Le Tuteur IA continue de répondre localement en mode démo.">An offline-first platform: courses, quizzes and progress live on the device (IndexedDB) and sync back to the server when connectivity returns. The AI Tutor keeps answering locally in demo mode.</dd>
+        <dt data-en="Role" data-fr="Rôle">Role</dt>
+        <dd data-en="Architect & solo builder — offline-first architecture, sync protocol, full-stack app, demo dataset (10 courses, 8 quizzes)." data-fr="Architecte & builder solo — architecture offline-first, protocole de synchronisation, application full-stack, jeu de données démo (10 cours, 8 quiz).">Architect & solo builder — offline-first architecture, sync protocol, full-stack app, demo dataset (10 courses, 8 quizzes).</dd>
+        <dt data-en="Result" data-fr="Résultat">Result</dt>
+        <dd data-en="Executable MVP: FastAPI backend with <b>51 passing tests</b>, React SPA with a working offline queue, Docker setup." data-fr="MVP exécutable : backend FastAPI avec <b>51 tests passants</b>, SPA React avec file offline fonctionnelle, configuration Docker.">Executable MVP: FastAPI backend with <b>51 passing tests</b>, React SPA with a working offline queue, Docker setup.</dd>
+      </dl>
+      <div class="stack">
+        <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">IndexedDB</span><span class="tag">SQLite</span><span class="tag">EdTech</span>
+      </div>
+      <div class="case-links">
+        <a href="https://github.com/KajarnakLOKOSSOU2008/edubox" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.02c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.15c0 .3.21.66.8.55A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </article>
+
+    <!-- CASE 3 : AGRI_SMART -->
     <article class="case">
       <div class="case-head">
         <h3 class="case-title">AGRI_SMART</h3>
@@ -558,6 +614,8 @@ footer{border-top:1px solid var(--border-soft);padding:30px 0 44px}
 
     <h3 class="sub" data-en="Other builds on GitHub" data-fr="Autres réalisations sur GitHub" style="margin-top:34px">Other builds on GitHub</h3>
     <div class="more-grid">
+      <a class="more-item" href="https://github.com/KajarnakLOKOSSOU2008/SmartPredict-ML" target="_blank"><span>SmartPredict-ML — Auto-ML platform</span><span class="arrow">↗</span></a>
+      <a class="more-item" href="https://github.com/KajarnakLOKOSSOU2008/AI-Document-Analyzer" target="_blank"><span>AI-Document-Analyzer — NLP SaaS</span><span class="arrow">↗</span></a>
       <a class="more-item" href="https://github.com/KajarnakLOKOSSOU2008/DataPipeline-ETL" target="_blank"><span>DataPipeline-ETL — ETL framework</span><span class="arrow">↗</span></a>
       <a class="more-item" href="https://github.com/KajarnakLOKOSSOU2008/API-Gateway-Microservices" target="_blank"><span>API-Gateway-Microservices</span><span class="arrow">↗</span></a>
       <a class="more-item" href="https://github.com/KajarnakLOKOSSOU2008/MedScan-AI" target="_blank"><span>MedScan-AI — medical imaging</span><span class="arrow">↗</span></a>
