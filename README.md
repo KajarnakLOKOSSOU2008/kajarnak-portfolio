@@ -1,39 +1,94 @@
-# kajarnak-portfolio
+# Kajarnak Portfolio
 
-Personal portfolio of **LOKOSSOU Dossou Kajarnak** — AI Builder · Machine Learning · Full-Stack Developer · Founder of Kajarnak Tech.
+Personal portfolio of **Lokossou Dossou Kajarnak** — AI Builder • Machine Learning • Full-Stack Developer.
 
-> I build AI-powered solutions for real-world problems in Africa.
+Live at **https://kajarnaklokossou2008.github.io/kajarnak-portfolio/**
 
-Live: **https://kajarnaklokossou2008.github.io/kajarnak-portfolio/**
+## About
 
-## Highlights
-
-- **NOAI Bénin 2026 Laureate** — National AI Olympiad (Sèmè City, Cotonou)
-- **IOAI 2026 Participant** — International Olympiad in Artificial Intelligence
-- **ICSC 2026 Honors** — International Computer Science Competition
-- 37 public repos · 25+ open-source Python projects · 9 certifications (IBM, DataCamp, freeCodeCamp)
-
-## Stack & structure
-
-```
-kajarnak-portfolio/
-├── index.html              # Single-page portfolio (vanilla HTML/CSS/JS — no framework, no template)
-├── Kajarnak_Resume.pdf     # Downloadable résumé
-├── images/                 # Event photos (NOAI Bénin, IOAI, community workshops)
-└── .github/workflows/      # GitHub Pages deployment
-```
+Built as a single-page static HTML portfolio with vanilla CSS + vanilla JS (no build step, no framework — fast and zero-dependency). Inspired by Mamoor Ahmad's portfolio style (loader, gradient orbs, mono labels, dark theme, custom cursor).
 
 ## Features
 
-- Hand-coded minimalist design (Inter + JetBrains Mono, single accent color)
-- Bilingual EN / FR with a one-click switcher (persisted in localStorage)
-- Case-study format for featured projects: Problem → Solution → Role → Result
-- SEO: JSON-LD `Person` schema, Open Graph tags, semantic HTML
-- Responsive, accessible, no build step
+- **11 sections**: Hero · About · Featured Projects · Skills · Currently Learning · Achievements · Kajarnak Tech · Beyond Code · Open Source · Certifications · Notes · Contact
+- **Case study modals** for KAJARAI and EDUBox (full structure: Problem · Idea · Solution · Architecture · Key Features · My Role · Challenges · What I Learned · Roadmap)
+- **Dark / Light mode** with localStorage persistence
+- **Bilingual EN/FR** with proper HTML handling (innerHTML for HTML content, textContent for plain)
+- **Custom cursor** (dot + ring, desktop only)
+- **Loader** with animated gradient bar
+- **Smooth reveal on scroll** via IntersectionObserver
+- **SEO**: title, meta description, Open Graph, Twitter Card, JSON-LD Person schema, canonical URL, favicon
+- **Accessibility**: focus-visible outlines, semantic HTML, ARIA labels, reduced-motion support
+- **Responsive**: 1024px / 768px / 480px breakpoints, mobile-first
 
-## Contact
+## Tech Stack
 
-- Email: KajarnakTechIA@outlook.com
-- WhatsApp: +229 01 43 66 76 04
-- LinkedIn: [kajarnak-lokossou](https://www.linkedin.com/in/kajarnak-lokossou)
-- GitHub: [@KajarnakLOKOSSOU2008](https://github.com/KajarnakLOKOSSOU2008)
+- HTML5 (single file)
+- Vanilla CSS (CSS variables, no preprocessor)
+- Vanilla JavaScript (no framework, no build step)
+- Fonts: Inter + JetBrains Mono (Google Fonts)
+- Images: optimized JPEG/PNG, lazy loading
+
+## Projects Featured
+
+| # | Name | Status | Stack |
+|---|------|--------|-------|
+| 1 | **KAJARAI** | Signature · OSS | Python · FastAPI · React · RAG · ChromaDB · LLM |
+| 2 | **EDUBox** | Prototype · MVP | React · FastAPI · IndexedDB · SQLite · AI |
+| 3 | Kajarnak AI Bot | In progress | Python · LLM · NLP |
+| 4 | Scholarship & Opportunity Copilot | In progress | Python · FastAPI · React |
+| 5 | EcoChain Impact | Planned | AI · Sustainability |
+| 6 | RAG-Chatbot-Engine | OSS | Python · LangChain · Embeddings |
+
+## Installation / Development
+
+This is a static site. No build step required.
+
+```bash
+# Clone
+git clone https://github.com/KajarnakLOKOSSOU2008/kajarnak-portfolio.git
+cd kajarnak-portfolio
+
+# Run locally (any static server works)
+python3 -m http.server 8000
+# Visit http://localhost:8000
+```
+
+## Deployment
+
+Deployed automatically to GitHub Pages via `.github/workflows/deploy.yml` on every push to `main`.
+
+Can also be deployed to:
+- **Vercel**: import the repo, no build command needed, output directory = `.`
+- **Netlify**: drag-and-drop the repo folder, no build command needed
+
+## Structure
+
+```
+.
+├── index.html              # Single-file portfolio
+├── images/
+│   ├── photo.jpg           # B&W profile photo (hero)
+│   ├── profile.jpg         # Color profile photo (favicon + OG)
+│   └── projects/
+│       ├── kajarai.png     # KAJARAI dashboard screenshot
+│       └── edubox.png      # EDUBox dashboard screenshot
+├── Kajarnak_Resume.pdf
+├── README.md
+└── .github/workflows/
+    └── deploy.yml          # GitHub Pages deployment
+```
+
+## Contact Form
+
+The contact form uses [Formspree](https://formspree.io). To activate:
+
+1. Create a Formspree form
+2. Replace `TODO_REPLACE_WITH_FORM_ID` in `index.html` with your form ID
+3. The form will then send messages to the configured email
+
+Until configured, the form shows a friendly fallback message directing users to email.
+
+## License
+
+MIT © 2026 Lokossou Dossou Kajarnak
