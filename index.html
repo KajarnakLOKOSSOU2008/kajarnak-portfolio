@@ -175,7 +175,14 @@ nav.scrolled{background:rgba(8,8,10,.92);border-bottom-color:var(--border)}
 @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(28px,-26px) scale(1.06)}66%{transform:translate(-22px,18px) scale(.96)}}
 .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at center,black 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,black 20%,transparent 75%)}
 [data-theme="light"] .hero-grid{background-image:linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px)}
-.hero-content{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;width:100%}
+.hero-content{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;width:100%;display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.hero-photo-wrap{position:relative;flex-shrink:0}
+.hero-photo{width:200px;height:200px;border-radius:50%;border:3px solid var(--accent);padding:4px;background:var(--bg);position:relative;z-index:2;overflow:hidden}
+.hero-photo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.hero-photo-wrap::before{content:'';position:absolute;inset:-14px;border-radius:50%;border:1px dashed var(--accent);opacity:.3;animation:spin 22s linear infinite}
+.hero-photo-wrap::after{content:'';position:absolute;inset:-30px;border-radius:50%;background:var(--accent);filter:blur(50px);opacity:.18;z-index:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-text{min-width:0}
 .hero-badge{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;background:var(--green-glow);border:1px solid rgba(52,211,153,.3);border-radius:100px;font-size:.78rem;font-weight:600;color:var(--green);margin-bottom:32px;font-family:var(--mono);letter-spacing:.4px}
 .hero-badge .dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
@@ -386,6 +393,43 @@ footer{padding:48px 32px 36px;border-top:1px solid var(--border-soft);background
 .footer-links a:hover{color:var(--accent)}
 .footer-bottom{max-width:var(--maxw);margin:32px auto 0;padding-top:24px;border-top:1px solid var(--border-soft);text-align:center;color:var(--text-muted);font-size:.78rem;font-family:var(--mono)}
 
+/* ===== CHATBOT ===== */
+.chat-fab{position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--purple));color:#000;border:none;cursor:pointer;font-size:1.5rem;display:flex;align-items:center;justify-content:center;z-index:10001;box-shadow:0 4px 24px rgba(34,211,238,.4);transition:var(--transition)}
+.chat-fab:hover{transform:scale(1.08);box-shadow:0 6px 32px rgba(34,211,238,.55)}
+.chat-fab.open{transform:rotate(90deg)}
+.chat-fab .chat-pulse{position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);animation:chatPulse 2.5s ease-in-out infinite}
+@keyframes chatPulse{0%,100%{opacity:0;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+.chat-window{position:fixed;bottom:92px;right:24px;width:380px;max-width:calc(100vw - 32px);max-height:520px;background:var(--bg-elev);border:1px solid var(--border);border-radius:16px;z-index:10001;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);font-family:var(--font)}
+.chat-window.show{display:flex;animation:chatSlide .3s ease}
+@keyframes chatSlide{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.chat-header{padding:16px 20px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.chat-header-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--purple));display:flex;align-items:center;justify-content:center;font-size:1rem;color:#000;font-weight:700}
+.chat-header-info h4{font-size:.9rem;font-weight:700;margin:0}
+.chat-header-info p{font-size:.72rem;color:var(--green);margin:0;display:flex;align-items:center;gap:5px}
+.chat-header-info p::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;animation:pulse 2s infinite}
+.chat-close{margin-left:auto;background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.2rem;padding:4px;transition:var(--transition)}
+.chat-close:hover{color:var(--text)}
+.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.chat-messages::-webkit-scrollbar{width:6px}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.chat-msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:.85rem;line-height:1.5;word-wrap:break-word}
+.chat-msg.bot{background:var(--bg-card);border:1px solid var(--border);border-bottom-left-radius:4px;align-self:flex-start}
+.chat-msg.user{background:var(--accent);color:var(--bg);border-bottom-right-radius:4px;align-self:flex-end;font-weight:500}
+.chat-msg a{color:var(--accent-light);text-decoration:underline}
+.chat-quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px}
+.chat-quick-btn{padding:6px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:100px;color:var(--text-secondary);font-size:.72rem;cursor:pointer;transition:var(--transition);white-space:nowrap;font-family:var(--font)}
+.chat-quick-btn:hover{border-color:var(--accent);color:var(--accent-light);background:var(--accent-glow)}
+.chat-input-area{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px}
+.chat-input{flex:1;padding:10px 14px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:.85rem;font-family:inherit;outline:none;transition:var(--transition)}
+.chat-input:focus{border-color:var(--accent)}
+.chat-input::placeholder{color:var(--text-muted)}
+.chat-send{width:40px;height:40px;border-radius:10px;background:var(--accent);border:none;color:var(--bg);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+.chat-send:hover{background:var(--accent-light)}
+@media(max-width:480px){
+  .chat-fab{bottom:16px;right:16px;width:50px;height:50px;font-size:1.3rem}
+  .chat-window{right:8px;left:8px;width:auto;bottom:76px;max-height:70vh}
+}
+
 /* ===== REVEAL ===== */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
 .reveal.visible{opacity:1;transform:translateY(0)}
@@ -396,6 +440,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 /* ===== RESPONSIVE ===== */
 @media(max-width:1024px){
   .about-grid{grid-template-columns:1fr;gap:32px}
+  .hero-content{grid-template-columns:1fr;gap:32px;text-align:center;justify-items:center}
+  .hero-photo{width:170px;height:170px}
+  .hero-text{max-width:640px}
 }
 @media(max-width:768px){
   nav{padding:12px 0}
@@ -472,6 +519,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     <div class="hero-grid"></div>
   </div>
   <div class="hero-content">
+    <div class="hero-photo-wrap">
+      <div class="hero-photo">
+        <img src="images/photo.jpg" alt="Lokossou Dossou Kajarnak — AI Builder" loading="eager" width="200" height="200">
+      </div>
+    </div>
+    <div class="hero-text">
     <div class="hero-badge">
       <span class="dot"></span>
       <span data-en="Available for opportunities" data-fr="Disponible pour opportunités">Available for opportunities</span>
@@ -500,6 +553,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.56c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 11.01-4.12 2.06 2.06 0 010 4.12zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
         LinkedIn
       </a>
+    </div>
     </div>
   </div>
 </header>
@@ -1068,11 +1122,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     <h2 class="section-title" data-en="Let's build something." data-fr="Construisons quelque chose.">Let's build something.</h2>
     <p class="section-desc" data-en="Have an idea, opportunity or project? Let's talk. I usually reply within 24 hours." data-fr="Une idée, opportunité ou projet ? Parlons-en. Je réponds généralement sous 24h.">Have an idea, opportunity or project? Let's talk. I usually reply within 24 hours.</p>
 
-    <form class="contact-form" id="contactForm" action="https://formspree.io/f/TODO_REPLACE_WITH_FORM_ID" method="POST">
+    <form class="contact-form" id="contactForm" action="https://formsubmit.co/KajarnakTechIA@outlook.com" method="POST">
+      <input type="hidden" name="_subject" value="New message from kajarnak-portfolio">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
       <input type="text" name="name" placeholder="Your name" required>
       <input type="email" name="email" placeholder="Your email" required>
       <textarea name="message" placeholder="Your message" required></textarea>
-      <button type="submit" data-en="Send message" data-fr="Envoyer le message">Send message</button>
+      <div id="formStatus" style="font-size:.82rem;padding:8px 0;text-align:center;display:none"></div>
+      <button type="submit" id="formSubmitBtn" data-en="Send message" data-fr="Envoyer le message">Send message</button>
     </form>
 
     <div class="contact-methods">
@@ -1124,6 +1182,35 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   </div>
   <div class="footer-bottom">© 2026 Kajarnak · Built in Cotonou, Bénin 🇧🇯</div>
 </footer>
+
+<!-- ===== CHATBOT ===== -->
+<button class="chat-fab" id="chatFab" onclick="toggleChat()" aria-label="Open chat">
+  <span id="chatFabIcon">💬</span>
+  <span class="chat-pulse"></span>
+</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-header-avatar">K</div>
+    <div class="chat-header-info">
+      <h4>Kajarnak Assistant</h4>
+      <p data-en="Online · Ask me anything" data-fr="En ligne · Posez vos questions">Online · Ask me anything</p>
+    </div>
+    <button class="chat-close" onclick="toggleChat()" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-quick" id="chatQuick">
+    <button class="chat-quick-btn" onclick="askChat('Who are you?')" data-en="Who are you?" data-fr="Qui es-tu ?">Who are you?</button>
+    <button class="chat-quick-btn" onclick="askChat('What projects?')" data-en="Projects?" data-fr="Projets ?">Projects?</button>
+    <button class="chat-quick-btn" onclick="askChat('How to contact?')" data-en="Contact?" data-fr="Contact ?">Contact?</button>
+    <button class="chat-quick-btn" onclick="askChat('What skills?')" data-en="Skills?" data-fr="Compétences ?">Skills?</button>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" class="chat-input" id="chatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()" aria-label="Send">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
 
 <script>
 // NO-JS FLAG
@@ -1414,22 +1501,122 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Escape')closeCase();
 });
 
-// CONTACT FORM (placeholder — TODO: replace Formspree ID)
+// CONTACT FORM — sends to KajarnakTechIA@outlook.com via FormSubmit.co
+// First submission triggers a confirmation email to activate the endpoint.
 (function(){
   var form=document.getElementById('contactForm');
   if(!form)return;
+  var btn=document.getElementById('formSubmitBtn');
+  var status=document.getElementById('formStatus');
   form.addEventListener('submit',function(e){
-    // Allow default Formspree submission if action is set; otherwise prevent and show message
-    if(form.action.indexOf('TODO_REPLACE')!==-1){
-      e.preventDefault();
-      var btn=form.querySelector('button[type="submit"]');
-      var original=btn.textContent;
-      btn.textContent='Form not configured yet — please email KajarnakTechIA@outlook.com';
-      btn.disabled=true;
-      setTimeout(function(){btn.textContent=original;btn.disabled=false;},4000);
-    }
+    e.preventDefault();
+    var data=new FormData(form);
+    btn.disabled=true;
+    btn.textContent='Sending...';
+    status.style.display='none';
+    fetch(form.action,{
+      method:'POST',
+      body:data,
+      headers:{'Accept':'application/json'}
+    }).then(function(r){
+      if(r.ok){
+        form.reset();
+        status.style.display='block';
+        status.style.color='var(--green)';
+        status.textContent='✓ Message sent! Kajarnak will reply within 24 hours.';
+        btn.textContent=currentLang==='fr'?'Envoyer le message':'Send message';
+      } else {
+        throw new Error('Network response was not ok');
+      }
+    }).catch(function(){
+      status.style.display='block';
+      status.style.color='var(--accent)';
+      status.textContent='Could not send via form — please email KajarnakTechIA@outlook.com directly.';
+      btn.textContent=currentLang==='fr'?'Envoyer le message':'Send message';
+    }).finally(function(){
+      btn.disabled=false;
+    });
   });
 })();
+
+// ===== CHATBOT FAQ =====
+var CHAT_RESPONSES={
+  'who are you':{en:'I\'m <strong>Kajarnak</strong> — an AI Builder and Full-Stack Developer from Cotonou, Bénin. I build open-source AI tools like KAJARAI and EDUBox, focused on solving real-world problems in Africa.',fr:'Je suis <strong>Kajarnak</strong> — AI Builder et Full-Stack Developer de Cotonou, Bénin. Je développe des outils d\'IA open source comme KAJARAI et EDUBox, focalisés sur les problèmes réels en Afrique.'},
+  'what projects':{en:'My signature projects are:<br>• <strong>KAJARAI</strong> — personal AI assistant with RAG + 6 agents<br>• <strong>EDUBox</strong> — offline-first learning platform<br>• <strong>RAG-Chatbot-Engine</strong> — retrieval-augmented chatbot<br>• <strong>SmartPredict-ML</strong> — end-to-end ML pipeline<br><br>Plus 35 more on my <a href="https://github.com/KajarnakLOKOSSOU2008" target="_blank">GitHub</a>.',fr:'Mes projets signatures sont :<br>• <strong>KAJARAI</strong> — assistant IA personnel avec RAG + 6 agents<br>• <strong>EDUBox</strong> — plateforme d\'apprentissage offline-first<br>• <strong>RAG-Chatbot-Engine</strong> — chatbot RAG<br>• <strong>SmartPredict-ML</strong> — pipeline ML de bout en bout<br><br>Et 35 autres sur mon <a href="https://github.com/KajarnakLOKOSSOU2008" target="_blank">GitHub</a>.'},
+  'how to contact':{en:'You can reach me via:<br>• <strong>Email</strong>: KajarnakTechIA@outlook.com<br>• <a href="https://www.linkedin.com/in/kajarnak-lokossou" target="_blank">LinkedIn</a><br>• <a href="https://github.com/KajarnakLOKOSSOU2008" target="_blank">GitHub</a><br><br>Or use the contact form below — I reply within 24h.',fr:'Vous pouvez me contacter via :<br>• <strong>Email</strong> : KajarnakTechIA@outlook.com<br>• <a href="https://www.linkedin.com/in/kajarnak-lokossou" target="_blank">LinkedIn</a><br>• <a href="https://github.com/KajarnakLOKOSSOU2008" target="_blank">GitHub</a><br><br>Ou le formulaire de contact ci-dessous — je réponds sous 24h.'},
+  'what skills':{en:'My main skills:<br>• <strong>AI</strong>: Machine Learning, Deep Learning, RAG, LLM, Computer Vision, NLP, AI Agents<br>• <strong>Data</strong>: Python, Pandas, NumPy, SQL, Data Analysis<br>• <strong>Dev</strong>: FastAPI, React, JavaScript, Flutter, HTML/CSS<br>• <strong>Tools</strong>: Git, Docker, Pytest',fr:'Mes compétences principales :<br>• <strong>IA</strong> : Machine Learning, Deep Learning, RAG, LLM, Vision, NLP, Agents<br>• <strong>Data</strong> : Python, Pandas, NumPy, SQL<br>• <strong>Dev</strong> : FastAPI, React, JavaScript, Flutter<br>• <strong>Outils</strong> : Git, Docker, Pytest'},
+  'achievements':{en:'My verified achievements:<br>• <strong>NOAI Bénin 2026</strong> — Laureate (National AI Olympiad)<br>• <strong>IOAI 2026</strong> — Selected to represent Benin<br>• <strong>ICSC 2026</strong> — Honors distinction<br>• Shipped KAJARAI (112 tests) + EDUBox (51 tests)',fr:'Mes réalisations vérifiées :<br>• <strong>NOAI Bénin 2026</strong> — Lauréat (Olympiade Nationale d\'IA)<br>• <strong>IOAI 2026</strong> — Sélectionné pour représenter le Bénin<br>• <strong>ICSC 2026</strong> — Distinction Honors<br>• Livré KAJARAI (112 tests) + EDUBox (51 tests)'},
+  'education':{en:'I\'m currently studying:<br>• <strong>B.S. Computer Science</strong> at University of the People (2026–present)<br>• <strong>CS Undergraduate</strong> at Université d\'Abomey-Calavi (2025–present)<br>• <strong>Baccalauréat D</strong> (2024, scientific track)<br><br>Plus 9 certifications from freeCodeCamp, DataCamp, Google, Harvard/edX.',fr:'Je suis actuellement étudiant :<br>• <strong>Licence Informatique</strong> à University of the People (2026–présent)<br>• <strong>L3 Informatique</strong> à l\'Université d\'Abomey-Calavi (2025–présent)<br>• <strong>Baccalauréat D</strong> (2024, filière scientifique)<br><br>Et 9 certifications de freeCodeCamp, DataCamp, Google, Harvard/edX.'},
+  'kajarnak tech':{en:'<strong>Kajarnak Tech</strong> is my initiative to build AI-powered digital solutions adapted to African contexts — and help young people explore technology. We ship open-source tools, mentor young developers, and turn AI research into deployable solutions.',fr:'<strong>Kajarnak Tech</strong> est mon initiative pour construire des solutions numériques IA adaptées aux contextes africains — et aider les jeunes à explorer la technologie. Nous livrons des outils open source, mentorons les jeunes développeurs, et transformons la recherche IA en solutions déployables.'},
+  'hire':{en:'Yes, I\'m <strong>available</strong> for:<br>• Full-time AI/ML developer roles<br>• Freelance missions<br>• Scholarship-backed research<br>• Mentoring and collaborations<br><br>Email me at <strong>KajarnakTechIA@outlook.com</strong> or use the contact form below.',fr:'Oui, je suis <strong>disponible</strong> pour :<br>• Postes CDI en AI/ML<br>• Missions freelance<br>• Recherche financée par bourses<br>• Mentorat et collaborations<br><br>Écrivez-moi à <strong>KajarnakTechIA@outlook.com</strong> ou utilisez le formulaire ci-dessous.'},
+  'cv':{en:'You can download my CV/resume <a href="Kajarnak_Resume.pdf" target="_blank">here (PDF)</a>. It includes my education, certifications, projects and achievements.',fr:'Vous pouvez télécharger mon CV <a href="Kajarnak_Resume.pdf" target="_blank">ici (PDF)</a>. Il inclut formation, certifications, projets et réalisations.'},
+  'default':{en:'I\'m not sure I understand that question. Try asking about: <strong>projects</strong>, <strong>skills</strong>, <strong>contact</strong>, <strong>achievements</strong>, <strong>education</strong>, <strong>Kajarnak Tech</strong>, or <strong>availability</strong>.<br><br>For anything else, use the <a href="#contact">contact form</a> below — it goes straight to my email.',fr:'Je ne suis pas sûr de comprendre cette question. Essayez : <strong>projets</strong>, <strong>compétences</strong>, <strong>contact</strong>, <strong>réalisations</strong>, <strong>formation</strong>, <strong>Kajarnak Tech</strong>, ou <strong>disponibilité</strong>.<br><br>Pour le reste, le <a href="#contact">formulaire de contact</a> ci-dessous m\'envoie directement un email.'}
+};
+function toggleChat(){
+  var w=document.getElementById('chatWindow');
+  var fab=document.getElementById('chatFab');
+  var icon=document.getElementById('chatFabIcon');
+  if(w.classList.contains('show')){
+    w.classList.remove('show');
+    fab.classList.remove('open');
+    icon.textContent='💬';
+  } else {
+    w.classList.add('show');
+    fab.classList.add('open');
+    icon.textContent='×';
+    if(!document.getElementById('chatMessages').children.length){
+      setTimeout(function(){
+        addBotMsg(currentLang==='fr'?'Salut ! Je suis l\'assistant de Kajarnak. Posez-moi une question ci-dessous 👇':'Hi! I\'m Kajarnak\'s assistant. Ask me anything below 👇');
+      },300);
+    }
+  }
+}
+function addBotMsg(html){
+  var c=document.getElementById('chatMessages');
+  var d=document.createElement('div');
+  d.className='chat-msg bot';
+  d.innerHTML=html;
+  c.appendChild(d);
+  c.scrollTop=c.scrollHeight;
+}
+function addUserMsg(text){
+  var c=document.getElementById('chatMessages');
+  var d=document.createElement('div');
+  d.className='chat-msg user';
+  d.textContent=text;
+  c.appendChild(d);
+  c.scrollTop=c.scrollHeight;
+}
+function findResponse(text){
+  var t=text.toLowerCase().trim();
+  var lang=currentLang;
+  if(/who are you|who is kaj|about you|about kaj|present|tu es qui|qui es|présente|parle de toi/.test(t))return CHAT_RESPONSES['who are you'][lang];
+  if(/project|projets|kajarai|edubox|what.*build|what.*made|réalisations?|travaux/.test(t))return CHAT_RESPONSES['what projects'][lang];
+  if(/contact|email|reach|message|joindre|contacter|écrire/.test(t))return CHAT_RESPONSES['how to contact'][lang];
+  if(/skill|stack|tech|techno|compétence|outils/.test(t))return CHAT_RESPONSES['what skills'][lang];
+  if(/achiev|award|noai|ioai|icsc|lauréat|distinction|récompense/.test(t))return CHAT_RESPONSES['achievements'][lang];
+  if(/education|study|university|school|diploma|formation|étudie|université|bac/.test(t))return CHAT_RESPONSES['education'][lang];
+  if(/kajarnak tech|entreprise|company|startup|compagnie/.test(t))return CHAT_RESPONSES['kajarnak tech'][lang];
+  if(/hire|available|work|job|freelance|disponible|travail|emploi|mission/.test(t))return CHAT_RESPONSES['hire'][lang];
+  if(/cv|resume|download|télécharger|curriculum/.test(t))return CHAT_RESPONSES['cv'][lang];
+  return CHAT_RESPONSES['default'][lang];
+}
+function askChat(text){
+  addUserMsg(text);
+  setTimeout(function(){
+    addBotMsg(findResponse(text));
+  },400);
+}
+function sendChat(){
+  var input=document.getElementById('chatInput');
+  var text=input.value.trim();
+  if(!text)return;
+  input.value='';
+  addUserMsg(text);
+  setTimeout(function(){
+    addBotMsg(findResponse(text));
+  },500);
+}
 </script>
 </body>
 </html>
